@@ -1,0 +1,7 @@
+{
+    "name": "godos-language-quest-widget",
+    "version": "1.0.0",
+    "description": "Widget de IA para el dashboard de Notion de Godo",
+    "type": "module",
+    "private": true
+}

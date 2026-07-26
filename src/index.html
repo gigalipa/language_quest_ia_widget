@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title data-i18n="page_title">Grimorio de IA - Language Quest Widget</title>
+    <!-- Google Fonts Premium Retro -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400..700&family=Press+Start+2P&display=swap" rel="stylesheet">
+    <!-- Hojas de Estilo -->
+    <link rel="stylesheet" href="css/themes.css">
+    <link rel="stylesheet" href="css/main.css">
+    <link rel="stylesheet" href="css/pixel-rpg.css">
+</head>
+<body class="dark-theme">
+    <div class="widget-container">
+        <header class="widget-header">
+                <h1 class="pixel-title" data-i18n="header_title">AI GRIMOIRE</h1>
+                <div class="header-controls">
+                    <label for="locale-select" class="locale-label" data-i18n="locale_label">Language</label>
+                    <select id="locale-select" class="pixel-select pixel-select-small" aria-label="Select language" data-i18n-attr="aria-label:locale_label">
+                        <option value="en">English</option>
+                        <option value="es">Español</option>
+                        <option value="fr">Français</option>
+                        <option value="pt">Português</option>
+                    </select>
+                    <button id="theme-toggle" class="pixel-btn-small" aria-label="Switch theme" data-i18n-attr="aria-label:theme_toggle_label">
+                        <span class="mode-icon" id="theme-icon" data-i18n="theme_icon">☀️</span>
+                    </button>
+                </div>
+        </header>
+            <main class="widget-main">
+                <form id="quest-form" class="pixel-form">
+                    <div class="form-row dual-fields">
+                        <div class="form-group">
+                            <label for="source-lang" id="label-source-lang" data-i18n="label_source_lang">Source Language</label>
+                            <input type="text" id="source-lang" value="Spanish" data-i18n-value="source_lang_value" placeholder="Ex: Spanish" data-i18n-placeholder="source_lang_placeholder" required class="pixel-input">
+                        </div>
+                        <div class="form-group">
+                            <label for="target-lang" id="label-target-lang" data-i18n="label_target_lang">Target Language</label>
+                            <input type="text" id="target-lang" placeholder="Ex: French" data-i18n-placeholder="target_lang_placeholder" required class="pixel-input">
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="query-type" id="label-query-type" data-i18n="label_query_type">Query Module</label>
+                        <select id="query-type" class="pixel-select">
+                            <option value="vocabulario" data-i18n="option_vocabulario">Vocabulary (Single word)</option>
+                            <option value="frase" data-i18n="option_frase">Phrase (Idiom or expression)</option>
+                            <option value="texto" data-i18n="option_texto">Text (Guided reading by level)</option>
+                            <option value="revision" data-i18n="option_revision">Revision (Review my writing)</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label id="input-label" for="user-text" data-i18n="label_input_text">Enter your term or text</label>
+                        <textarea id="user-text" rows="3" placeholder="Write your request here..." data-i18n-placeholder="textarea_placeholder" required class="pixel-input pixel-textarea"></textarea>
+                    </div>
+
+                    <button type="submit" id="submit-btn" class="pixel-btn-large">
+                        <span class="btn-text" data-i18n="submit_button">CAST QUERY</span>
+                    </button>
+                </form>
+
+                <div id="loading-screen" class="pixel-loading hidden">
+                    <div class="spinner-pixel"></div>
+                    <p class="loading-text" data-i18n="loading_text">Invoking Gemini 3.1...</p>
+                </div>
+
+            <section id="response-container" class="pixel-box-result hidden"></section>
+        </main>
+    </div>
+
+    <script type="module" src="js/app.js"></script>
+</body>
+</html>

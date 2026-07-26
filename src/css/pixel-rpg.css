@@ -1,0 +1,315 @@
+/*
+¡Llegamos al broche de oro de la capa visual ! Vamos a confeccionar el archivo src/css/pixel-rpg.css. Este bloque le dará toda la identidad retro de aventura en 8 bits al widget,
+transformando las cajas simples en componentes mecánicos,
+con bordes de piedra angular,
+botones que se hunden físicamente al hacer clic y textos con sombras marcadas. Un detalle clave de este archivo es la animación de carga. En lugar de usar una transición suave moderna,
+utilizaremos una función de tiempo por pasos (steps(4)) para que el indicador gire de forma cortada y "pixelada",
+emulando las consolas clásicas. Aquí tienes las reglas de diseño completas para este módulo. Archivo: src/css/pixel-rpg.css
+*/
+
+/* ==========================================================================
+ESTILO RETRO RPG PIXEL ART (8-BITS)
+========================================================================== */
+
+:root {
+    --font-title: 'Press Start 2P', monospace;
+    --font-body: 'Pixelify Sans', 'Courier New', monospace;
+}
+
+/* Fuentes y Textos de Aventura */
+.pixel-title {
+    font-family: var(--font-title);
+    font-size: 1.05rem;
+    color: var(--accent-color);
+    text-shadow: 2px 2px 0px #000000;
+    letter-spacing: 1px;
+}
+
+.sub-pixel-title {
+    font-family: var(--font-title);
+    font-size: 0.75rem;
+    color: var(--accent-color);
+    margin-bottom: 12px;
+    text-transform: uppercase;
+    border-bottom: 2px dashed var(--border-color);
+    padding-bottom: 4px;
+}
+
+/* Bordes de Caja Estilo Pixel Art */
+.widget-container,
+.pixel-card,
+.pixel-input,
+.pixel-select {
+    border: 4px solid var(--border-color);
+    box-shadow: var(--shadow-pixel);
+}
+
+/* Enfoque de selección nítido */
+.pixel-input:focus,
+.pixel-select:focus {
+    border-color: var(--border-focus);
+}
+
+/* Botones Interactivos con Hundimiento Mecánico */
+.pixel-btn-large,
+.pixel-btn-small {
+    background-color: var(--bg-input);
+    color: var(--text-main);
+    border: 4px solid var(--border-color);
+    box-shadow: var(--shadow-pixel);
+    cursor: pointer;
+    font-weight: bold;
+    text-transform: uppercase;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: background-color 0.1s ease;
+}
+
+.pixel-btn-large {
+    padding: 12px;
+    width: 100%;
+    font-size: 0.95rem;
+    letter-spacing: 1px;
+    color: var(--accent-color);
+}
+
+.pixel-btn-small {
+    padding: 6px 10px;
+    font-size: 0.85rem;
+}
+
+.pixel-btn-large:hover,
+.pixel-btn-small:hover {
+    background-color: var(--border-color);
+    color: var(--bg-body);
+}
+
+/* Efecto de pulsación física al presionar */
+.pixel-btn-large:active,
+.pixel-btn-small:active {
+    transform: translate(4px, 4px);
+    box-shadow: none;
+}
+
+.pixel-btn-large:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    transform: none;
+    box-shadow: var(--shadow-pixel);
+}
+
+/* Spinner de Carga Cortado (Retro Animation) */
+.spinner-pixel {
+    width: 24px;
+    height: 24px;
+    border: 4px solid var(--text-muted);
+    border-top-color: var(--accent-color);
+    animation: pixel-spin 0.6s steps(4) infinite;
+}
+
+@keyframes pixel-spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* Contenedores de Recompensas (Loot Cards) */
+.pixel-box-result {
+    margin-top: 25px;
+}
+
+.pixel-card {
+    background-color: var(--bg-input);
+    padding: 15px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-bottom: 15px;
+}
+
+.loot-title {
+    font-family: var(--font-title);
+    font-size: 0.8rem;
+    color: var(--accent-color);
+    border-bottom: 2px solid var(--border-color);
+    padding-bottom: 6px;
+    margin-bottom: 4px;
+    letter-spacing: 1px;
+}
+
+/* Estructura Interna de Campos */
+.pixel-field {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.field-label {
+    font-size: 0.75rem;
+    color: var(--text-muted);
+    text-transform: uppercase;
+}
+
+.field-value {
+    font-size: 1.05rem;
+    font-weight: bold;
+}
+
+.field-value.highlight {
+    color: var(--accent-color);
+}
+
+.field-value.phonetic {
+    color: var(--text-muted);
+    font-size: 0.9rem;
+}
+
+.field-text {
+    font-size: 0.9rem;
+    line-height: 1.4;
+}
+
+.field-box {
+    background-color: var(--bg-body);
+    border: 2px dashed var(--border-color);
+    padding: 10px;
+    font-size: 0.85rem;
+    line-height: 1.4;
+}
+
+.text-block {
+    white-space: pre-wrap;
+}
+
+.text-block.muted {
+    color: var(--text-muted);
+    border-style: dotted;
+}
+
+.badge-level {
+    background-color: var(--border-color);
+    color: var(--accent-color);
+    padding: 2px 6px;
+    font-size: 0.75rem;
+    font-weight: bold;
+    align-self: flex-start;
+}
+
+.loot-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 2px dotted var(--border-color);
+    padding-bottom: 8px;
+}
+
+/* Tablero de Estadísticas y Notas (Evaluación) */
+.score-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: var(--bg-body);
+    padding: 12px;
+    border: 2px solid var(--border-color);
+}
+
+.score-label {
+    font-size: 0.8rem;
+    font-weight: bold;
+}
+
+.score-number {
+    font-size: 1.3rem;
+    font-weight: bold;
+    color: var(--accent-success);
+    text-shadow: 1px 1px 0px #000000;
+}
+
+.stats-block {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    background-color: var(--bg-body);
+    padding: 12px;
+    border: 2px dashed var(--border-color);
+}
+
+.stat-bar-row {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    font-size: 0.8rem;
+}
+
+.stat-bar-row span {
+    color: var(--text-muted);
+    text-transform: uppercase;
+}
+
+.stat-desc {
+    font-size: 0.85rem;
+    color: var(--text-main);
+}
+
+/* Bitácora de Errores Detallados */
+.error-log-container {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.error-log-item {
+    border-left: 4px solid var(--accent-error);
+    background-color: var(--bg-body);
+    padding: 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.log-line {
+    font-size: 0.85rem;
+    font-weight: bold;
+}
+
+.log-line.strike {
+    color: var(--accent-error);
+    text-decoration: line-through;
+}
+
+.log-line.fix {
+    color: var(--accent-success);
+}
+
+.log-explain {
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    line-height: 1.3;
+}
+
+.perfect-score-msg {
+    color: var(--accent-success);
+    text-align: center;
+    padding: 15px;
+    border: 2px dashed var(--accent-success);
+    font-size: 0.85rem;
+}
+
+.advice-box {
+    border-color: var(--accent-color);
+}
+
+/* Tarjeta de Errores de Red o Servidor */
+.error-card .error-title {
+    color: var(--accent-error);
+}
+
+.error-card .error-text {
+    font-size: 0.85rem;
+}
+
+.error-card .error-subtext {
+    font-size: 0.75rem;
+    color: var(--text-muted);
+}

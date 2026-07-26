@@ -1,0 +1,55 @@
+/* ==========================================================================
+CONTROL DE TEMAS (VARIABLES GLOBALES)
+========================================================================== */
+
+/* Paleta de Colores para el Modo Oscuro (Predeterminado) */
+.dark-theme {
+    --bg-body: #191919;
+    /* Fondo nativo de Notion Oscuro */
+    --bg-widget: #222222;
+    /* Fondo del contenedor del Grimorio */
+    --bg-input: #2b2b2b;
+    /* Fondo de cajas de texto y selectores */
+    --border-color: #444444;
+    /* Bordes de piedra oscura */
+    --border-focus: #ffd700;
+    /* Oro brillante al seleccionar */
+    --text-main: #f5f5f5;
+    /* Texto principal pergamino claro */
+    --text-muted: #aaaaaa;
+    /* Texto secundario o leyendas */
+    --accent-color: #ffd700;
+    /* Oro RPG (Acento principal de interfaz) */
+    --accent-success: #39ff14;
+    /* Verde neón/retro para aciertos y notas */
+    --accent-error: #ff3333;
+    /* Rojo crítico para fallos de conjuro */
+    --shadow-pixel: 4px 4px 0px #000;
+    /* Sombra sólida estilo 8-bits */
+}
+
+/* Paleta de Colores para el Modo Claro */
+.light-theme {
+    --bg-body: #ffffff;
+    /* Fondo nativo de Notion Claro */
+    --bg-widget: #f7f6f3;
+    /* Fondo grisáceo cálido para el contenedor */
+    --bg-input: #ffffff;
+    /* Fondo blanco para contraste de lectura */
+    --border-color: #dfdfde;
+    /* Bordes sutiles claros */
+    --border-focus: #b58900;
+    /* Oro viejo o bronce al seleccionar */
+    --text-main: #37352f;
+    /* Texto oscuro nativo de Notion */
+    --text-muted: #73726e;
+    /* Texto secundario gris */
+    --accent-color: #b58900;
+    /* Bronce / Oro heráldico */
+    --accent-success: #1b8a5a;
+    /* Verde bosque para aprobación */
+    --accent-error: #d9383a;
+    /* Rojo carmesí para advertencias */
+    --shadow-pixel: 4px 4px 0px #b5b5b2;
+    /* Sombra sólida suavizada en gris */
+}

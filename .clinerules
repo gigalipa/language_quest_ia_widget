@@ -1,0 +1,2 @@
+Never use the 'ask_followup_question' tool with empty parameters. 
+If you need clarification, answer directly in plain text without invoking tool syntax, or assume the most logical default and proceed.
